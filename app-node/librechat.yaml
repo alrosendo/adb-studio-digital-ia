@@ -1,0 +1,30 @@
+version: 1.3.5
+cache: true
+
+endpoints:
+  custom:
+    - name: "OpenRouter"
+      apiKey: "${OPENROUTER_KEY}"
+      baseURL: "https://openrouter.ai/api/v1"
+      models:
+        default: ["anthropic/claude-3.5-sonnet", "deepseek/deepseek-chat", "meta-llama/llama-3-8b-instruct:free"]
+        fetch: true
+      titleConvo: true
+      titleModel: "meta-llama/llama-3-8b-instruct:free"
+      summarize: true
+      summaryModel: "meta-llama/llama-3-8b-instruct:free"
+      dropParams: ["stop"]
+      modelDisplayLabel: "OpenRouter"
+
+# Configurações de Interface e Acesso para Intranet
+interface:
+  modelSelect: true
+  parameters: true
+  presets: true
+  prompts: true
+  bookmarks: true
+  multiConvo: true
+
+# Desativação de autenticação conforme solicitado
+# Nota: No LibreChat, o acesso "direto" sem login em ambiente controlado 
+# é reforçado pelas variáveis de ambiente no .env
